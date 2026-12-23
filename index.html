@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 — My Vision Board</title>
+<style>
+:root{--ink:#171717;--body:#444;--muted:#666;--line:#dedee2;--paper:#f7f7f8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.page{max-width:1200px;margin:auto;padding:clamp(20px,4vw,52px)}
+.hero{padding:34px 0 30px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#555}
+h1{font-size:clamp(58px,10vw,112px);letter-spacing:-.075em;line-height:.92;margin:17px 0;color:#111;font-weight:850}
+.subtitle{font-size:17px;line-height:1.65;color:#444;font-weight:550;max-width:620px}
+.progressbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;margin:16px 0 32px;box-shadow:0 5px 18px #00000008}
+.progresshead{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:#222}
+.track{height:10px;border-radius:20px;background:#e5e5e8;margin-top:13px;overflow:hidden}
+.fill{height:100%;width:0;background:#171717;border-radius:20px;transition:width .5s}
+.sectionhead{font-size:25px;font-weight:800;letter-spacing:-.7px;color:#171717;margin:30px 0 17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.goal{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.goal:hover{transform:translateY(-4px);box-shadow:0 14px 30px #00000012;border-color:#aaa}
+.goal:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #333;outline-offset:3px}
+.photo{height:165px;background:linear-gradient(135deg,#d9d9d9,#f1f1f1);background-size:cover;background-position:center;position:relative}
+.num{position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:850}
+.goalbody{padding:17px}
+.goal h3{font-size:17px;font-weight:800;color:#171717;margin:0 0 8px;letter-spacing:-.25px}
+.goal p{font-size:13px;line-height:1.55;color:#444;font-weight:550;margin:0}
+.status{font-size:11px;font-weight:800;color:#555;margin-top:14px}
+.done .status{color:#146c43}.done{border-color:#80b99a}
+.habitbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:28px}
+.habitbox h2{font-size:22px;color:#171717;font-weight:800;margin:0 0 5px}
+.habitbox>p{font-size:13px;color:#555;font-weight:550}
+.habits{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:18px}
+.habit{display:flex;align-items:center;gap:11px;padding:13px;background:#f6f6f7;border-radius:11px;color:#222;font-size:13px;font-weight:650}
+.habit input{width:17px;height:17px;accent-color:#171717}
+.footer{text-align:center;padding:34px 0 8px;color:#555;font-weight:700;font-size:12px;letter-spacing:1.2px}
+button{border:0;background:#171717;color:#fff;border-radius:30px;padding:12px 19px;font-size:13px;font-weight:750;cursor:pointer;transition:background .2s,transform .2s}
+button:hover{background:#444;transform:translateY(-1px)}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{background:white;color:#171717;border-radius:20px;padding:26px;max-width:460px;width:100%;box-shadow:0 20px 70px #0004}
+.dialog h2{font-size:26px;font-weight:850;margin:12px 0;color:#111}
+.dialog p{font-size:15px;line-height:1.65;color:#444;font-weight:550}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#eee;color:#222}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid,.habits{grid-template-columns:1fr}.photo{height:190px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="eyebrow">A NEW CHAPTER · PERSONAL VISION BOARD</div>
+    <h1>2027.</h1>
+    <div class="subtitle">A year to build discipline, create opportunities, earn more, and become the person I want to be.</div>
+  </header>
+  <section class="progressbox" aria-label="Goal progress">
+    <div class="progresshead"><span>My 2027 goals</span><span id="count">0 / 9 achieved</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </section>
+  <h2 class="sectionhead">The life I'm building.</h2>
+  <section class="grid" id="grid">
+    <article class="goal" tabindex="0" data-title="Financial independence" data-desc="I'm looking at my bank balance after receiving my first consistent freelancing income." data-action="Build a skill, create a portfolio, find clients and earn consistently.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2RjZTlmMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1ZTRkMyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2EpIi8+PGNpcmNsZSBjeD0iNzMwIiBjeT0iODUiIHI9IjE1MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMjEwIiB5PSI4NSIgd2lkdGg9IjQ5MCIgaGVpZ2h0PSIyNjAiIHJ4PSIyNCIgZmlsbD0iIzI2Mzg0YiIvPjxyZWN0IHg9IjIzMiIgeT0iMTA3IiB3aWR0aD0iNDQ2IiBoZWlnaHQ9IjIxNCIgcng9IjEyIiBmaWxsPSIjZWRmNGY3Ii8+PHBhdGggZD0iTTI3MCAyNjBsNjUtNTAgNjUgMjUgNzItNzUgNjAgNDIgNTgtMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIzODY2YyIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI0NTAiIHk9IjU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjM4NGIiPklOREVQRU5ERU5DRTwvdGV4dD48L3N2Zz4=)"><span class="num">01</span></div>
+      <div class="goalbody"><h3>Financial independence</h3><p>Earn my own money and become financially confident.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Academic &amp; career growth" data-desc="I'm holding my internship offer letter while celebrating a CGPA that keeps me eligible for opportunities." data-action="Maintain a strong CGPA, apply for internships and gain real industry experience.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2U3ZTNmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZTlkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2IpIi8+PHBhdGggZD0iTTAgMzMwUTIyMCAyNTAgNDMwIDMzMFQ5MDAgMzAwVjQyMEgwWiIgZmlsbD0iI2M0ZDZjYiIvPjxyZWN0IHg9IjI4NSIgeT0iOTIiIHdpZHRoPSIzMzAiIGhlaWdodD0iMjMwIiByeD0iMTgiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzI1IDE1MGg5NU0zMjUgMTgwaDk1TTQ4NSAxNTBoOTVNNDg1IDE4MGg5NSIgc3Ryb2tlPSIjOWJhOWMxIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zNjUgMjQ1bDQ1IDM1IDcwLTkwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOTg2NmIiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjQ1MCIgeT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM0MzY0YyI+R1JPV1RIICZhbXA7IE9QUE9SVFVOSVRZPC90ZXh0Pjwvc3ZnPg==)"><span class="num">02</span></div>
+      <div class="goalbody"><h3>Academic &amp; career growth</h3><p>Strong CGPA, internships and career opportunities.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Skills &amp; achievements" data-desc="I'm standing on a stage with my teammates, holding a hackathon winner's trophy." data-action="Build meaningful projects, learn new technologies and compete in hackathons.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2U4ZTRkNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q4ZThlNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2MpIi8+PHJlY3QgeD0iMTAwIiB5PSI2NSIgd2lkdGg9IjcwMCIgaGVpZ2h0PSIyOTAiIHJ4PSIyNCIgZmlsbD0iIzI0MzM0NiIvPjxyZWN0IHg9IjEyNSIgeT0iOTAiIHdpZHRoPSI2NTAiIGhlaWdodD0iMjQwIiByeD0iMTIiIGZpbGw9IiMzNTRjNjEiLz48cGF0aCBkPSJNMTYwIDI2MGwxMDAtNzUgOTAgNDAgMTE1LTEwNSAxMDAgODAgMTAwLTU1IiBmaWxsPSJub25lIiBzdHJva2U9IiM4ZWQ0YmQiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjE5MCIgcj0iNjIiIGZpbGw9IiNlN2JkNjYiLz48cGF0aCBkPSJNNDIwIDE5MGwyMCAyMiA0My01MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI0NTAiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjM3NDYiPkJVSUxEIOKAoiBDUkVBVEUg4oCiIFdJTjwvdGV4dD48L3N2Zz4=)"><span class="num">03</span></div>
+      <div class="goalbody"><h3>Skills &amp; achievements</h3><p>Learn, build, compete and win.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Discipline &amp; consistency" data-desc="I'm waking up early, following my daily routine and completing my goals without waiting for motivation." data-action="Create a realistic routine and show up every day, even when motivation is low.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImQiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Y1ZDliNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q2ZTZlMiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2QpIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMTE1IiByPSI2NSIgZmlsbD0iI2ZmZjFjOSIvPjxwYXRoIGQ9Ik0wIDI5MFExODAgMTkwIDM1MCAyOTBUNzAwIDI3MFQxMDAwIDI2MFY0MjBIMFoiIGZpbGw9IiM4ZGE5OWIiLz48cGF0aCBkPSJNMCAzNDBRMjAwIDI1NSAzOTAgMzQwVDkwMCAzMjBWNDIwSDBaIiBmaWxsPSIjNWU4MTc3Ii8+PGNpcmNsZSBjeD0iNDUwIiBjeT0iMTU1IiByPSIyOCIgZmlsbD0iIzI2M2YzYSIvPjxwYXRoIGQ9Ik00NTAgMTg1djExNW0wLTg1bC02NS01NW02NSA3NWw3NS03MG0tNzUgMTMwbC00OCA3MG00OC03MGw1NSA3MCIgc3Ryb2tlPSIjMjYzZjNhIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI0NTAiIHk9IjU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzMTRiNDMiPlNIT1cgVVAgRVZFUlkgREFZPC90ZXh0Pjwvc3ZnPg==)"><span class="num">04</span></div>
+      <div class="goalbody"><h3>Discipline &amp; consistency</h3><p>Build habits that don't depend on motivation.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Confidence" data-desc="I'm confidently presenting my engineering project in front of a packed audience." data-action="Practise public speaking, communicate clearly and take every opportunity to present.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImUiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2RjZThmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZGNmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2UpIi8+PHJlY3QgeD0iNzAiIHk9IjYwIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMwMCIgcng9IjIwIiBmaWxsPSIjMjYzODQ5Ii8+PHJlY3QgeD0iMTAwIiB5PSI4NSIgd2lkdGg9IjcwMCIgaGVpZ2h0PSIyNDUiIHJ4PSIxMCIgZmlsbD0iI2U4ZjBmNCIvPjxyZWN0IHg9IjE0NSIgeT0iMTI1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE2MCIgcng9IjEyIiBmaWxsPSIjYzZkOWUyIi8+PHBhdGggZD0iTTE4NSAyNDVsNjUtNzUgNjUgNDIgNTUtNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRkOGU4NSIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjYwMCIgY3k9IjE4MCIgcj0iNTUiIGZpbGw9IiNlNmI3NzciLz48cGF0aCBkPSJNNTA1IDMwMHE5NS0xMTUgMTkwIDAiIGZpbGw9IiM0ZTZjN2QiLz48dGV4dCB4PSI0NTAiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjM4NDkiPkZJTkQgWU9VUiBWT0lDRTwvdGV4dD48L3N2Zz4=)"><span class="num">05</span></div>
+      <div class="goalbody"><h3>Confidence</h3><p>Speak up, present ideas and believe in myself.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Kindness &amp; friendships" data-desc="I'm surrounded by close friends, helping someone who needs me and enjoying genuine connections." data-action="Make time for people, be supportive and build genuine friendships.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZGZkMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZThlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2YpIi8+PGNpcmNsZSBjeD0iNDUwIiBjeT0iMjA1IiByPSIxNTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjI3MCIgY3k9IjE1NSIgcj0iNDgiIGZpbGw9IiNjOThkNjgiLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSIxMjUiIHI9IjUyIiBmaWxsPSIjZTBiNThlIi8+PGNpcmNsZSBjeD0iNjMwIiBjeT0iMTU1IiByPSI0OCIgZmlsbD0iIzljNmI1MCIvPjxwYXRoIGQ9Ik0xODUgMzQwcTAtMTI1IDg1LTEyNXQ4NSAxMjVNMzQ1IDM0MHEwLTE0NSAxMDUtMTQ1dDEwNSAxNDVNNTQ1IDM0MHEwLTEyNSA4NS0xMjV0ODUgMTI1IiBmaWxsPSIjNTQ3ZDc4Ii8+PHRleHQgeD0iNDUwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjM2M1MTRkIj5QRU9QTEUgV0hPIE1BVFRFUjwvdGV4dD48L3N2Zz4=)"><span class="num">06</span></div>
+      <div class="goalbody"><h3>Kindness &amp; friendships</h3><p>Stay kind and create genuine connections.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Travel &amp; experiences" data-desc="I'm exploring a beautiful new destination with my friends, making memories." data-action="Explore new places, plan trips and make time for experiences.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I5ZDVlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YwZDhiNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMTA1IiByPSI1NSIgZmlsbD0iI2ZmZjFjOSIvPjxwYXRoIGQ9Ik0wIDI4MEwxOTAgMTEwbDEzMCAxNDUgMTUwLTE4NSAxODAgMjEwIDExMC0xMTUgMTQwIDEzMHYxMjVIMFoiIGZpbGw9IiM2Zjg5OTEiLz48cGF0aCBkPSJNMCAzMjBMMjMwIDE4MGwxNjAgMTYwIDE1MC0xNDUgMTcwIDEzNSAxOTAtMTIwdjIxMEgwWiIgZmlsbD0iIzQ5NmM3MCIvPjxwYXRoIGQ9Ik0wIDM0NXEyMjAtNjUgNDUwIDB0NDUwLTV2ODBIMFoiIGZpbGw9IiM4ZWI2YjEiLz48dGV4dCB4PSI0NTAiIHk9IjU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzMTRjNTkiPkdPIFdIRVJFIExJRkUgVEFLRVMgWU9VPC90ZXh0Pjwvc3ZnPg==)"><span class="num">07</span></div>
+      <div class="goalbody"><h3>Travel &amp; experiences</h3><p>Explore more places and make memories.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Health &amp; fitness" data-desc="I'm looking at my progress after months of consistent workouts and healthy habits." data-action="Exercise regularly, eat better and prioritise sleep.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImgiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q4ZTllNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4ZTFkMiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2gpIi8+PHJlY3QgeD0iMTAwIiB5PSI2NSIgd2lkdGg9IjcwMCIgaGVpZ2h0PSIyOTAiIHJ4PSIyNCIgZmlsbD0iI2Y4ZmFmOCIvPjxwYXRoIGQ9Ik0xNjUgMzAwaDU3MCIgc3Ryb2tlPSIjYjdjOWMwIiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSIxNTAiIHI9IjU4IiBmaWxsPSIjZTBiMThhIi8+PHBhdGggZD0iTTM3MCAzMTVxMTAtMTIwIDgwLTEyMHQ4MCAxMjAiIGZpbGw9IiM0MjZjNjgiLz48cGF0aCBkPSJNMzU1IDE0NXExMC05NSA5NS04NSA2NSA4IDgwIDg1IiBmaWxsPSIjMzQ0ZDRiIi8+PHRleHQgeD0iNDUwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzU1MzRlIj5TVFJPTkdFUiBFVkVSWSBEQVk8L3RleHQ+PC9zdmc+)"><span class="num">08</span></div>
+      <div class="goalbody"><h3>Health &amp; fitness</h3><p>Become stronger, healthier and more energetic.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+    <article class="goal" tabindex="0" data-title="Family &amp; dream home" data-desc="I'm standing with my family in front of our own beautiful house in Chennai." data-action="Work towards financial stability and make the dream home a reality.">
+      <div class="photo" style="background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2U3ZTBkMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NiZGVkYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2kpIi8+PHBhdGggZD0iTTExNSAzMzBWMTU1bDE3MC05MCAxNzAgOTB2MTc1WiIgZmlsbD0iI2Y3ZjNlYiIvPjxwYXRoIGQ9Ik05MCAxNjVsMTk1LTExNSAxOTUgMTE1IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MzZkNjgiIHN0cm9rZS13aWR0aD0iMTgiLz48cmVjdCB4PSIxNzUiIHk9IjIwNSIgd2lkdGg9Ijg1IiBoZWlnaHQ9IjEyNSIgZmlsbD0iIzlhYjdhZCIvPjxyZWN0IHg9IjMxMCIgeT0iMjA1IiB3aWR0aD0iOTAiIGhlaWdodD0iNzAiIGZpbGw9IiNhOWM5Y2YiLz48cGF0aCBkPSJNNTcwIDMzMHEtNS0xMDAgNjUtMTAwdDY1IDEwMCIgZmlsbD0iIzZmOGU4MyIvPjxjaXJjbGUgY3g9IjYzNSIgY3k9IjE4NSIgcj0iMzQiIGZpbGw9IiNkN2E3N2YiLz48cGF0aCBkPSJNNjg1IDMzMHEtNS0xMDAgNjUtMTAwdDY1IDEwMCIgZmlsbD0iIzUyNmI4MyIvPjxjaXJjbGUgY3g9Ijc1MCIgY3k9IjE4NSIgcj0iMzQiIGZpbGw9IiNiZDhjNjkiLz48dGV4dCB4PSI0NTAiIHk9IjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzNDRlNDkiPkEgSE9NRSBPRiBPVVIgT1dOPC90ZXh0Pjwvc3ZnPg==)"><span class="num">09</span></div>
+      <div class="goalbody"><h3>Family &amp; dream home</h3><p>Build a beautiful home and make my family proud.</p><div class="status">○ IN PROGRESS</div></div>
+    </article>
+  </section>
+  <section class="habitbox">
+    <h2>Daily consistency.</h2>
+    <p>Small actions. Every single day.</p>
+    <div class="habits">
+      <label class="habit"><input type="checkbox"> Wake up early</label>
+      <label class="habit"><input type="checkbox"> Attend college</label>
+      <label class="habit"><input type="checkbox"> Learn something new</label>
+      <label class="habit"><input type="checkbox"> Work on a project</label>
+      <label class="habit"><input type="checkbox"> Exercise / stay active</label>
+      <label class="habit"><input type="checkbox"> Make progress towards earning</label>
+    </div>
+  </section>
+  <footer class="footer">YOUR YEAR. YOUR EFFORT. YOUR STORY.</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <div class="eyebrow">2027 GOAL</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <p><strong>Next step:</strong> <span id="modalAction"></span></p>
+    <div class="actions"><button id="toggle">Mark as achieved</button><button class="secondary" id="close">Close</button></div>
+  </div>
+</div>
+<script>
+(() => {
+ const goals=[...document.querySelectorAll('.goal')],modal=document.getElementById('modal');
+ let selected=null;
+ function update(){const n=goals.filter(g=>g.classList.contains('done')).length;document.getElementById('count').textContent=n+' / 9 achieved';document.getElementById('fill').style.width=(n/9*100)+'%';}
+ function openGoal(g){selected=g;document.getElementById('modalTitle').textContent=g.dataset.title;document.getElementById('modalDesc').textContent=g.dataset.desc;document.getElementById('modalAction').textContent=g.dataset.action;document.getElementById('toggle').textContent=g.classList.contains('done')?'Undo achievement':'Mark as achieved';modal.classList.add('open');}
+ function close(){modal.classList.remove('open');selected=null;}
+ goals.forEach(g=>{g.addEventListener('click',()=>openGoal(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGoal(g);}});});
+ document.getElementById('toggle').addEventListener('click',()=>{if(!selected)return;selected.classList.toggle('done');selected.querySelector('.status').textContent=selected.classList.contains('done')?'✓ ACHIEVED':'○ IN PROGRESS';update();close();});
+ document.getElementById('close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ update();
+})();
+</script>
+</body>
+</html>
